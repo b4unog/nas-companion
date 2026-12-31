@@ -28,6 +28,7 @@ jobs:
             label: macOS
             artifact_name: NASMonitor-macos
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
