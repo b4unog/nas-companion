@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 jobs:
-  build-and-test:
+  build-core:
     name: Test & Build (${{ matrix.label }})
     strategy:
       fail-fast: false
@@ -24,12 +24,8 @@ jobs:
           - os: windows-latest
             label: Windows x86_64
             artifact_name: NASMonitor-windows-x86_64
-          - os: macos-latest
-            label: macOS
-            artifact_name: NASMonitor-macos
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -64,11 +60,6 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path release_assets | Out-Null
           Copy-Item dist\NASMonitor.exe release_assets\NASMonitor-windows-x86_64.exe
-      - name: Package macOS app bundle
-        if: runner.os == 'macOS' && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
-        run: |
-          mkdir -p release_assets
-          ditto -c -k --sequesterRsrc --keepParent dist/NASMonitor.app release_assets/NASMonitor-macos.app.zip
       - name: Upload Build Artifact
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
@@ -77,12 +68,12 @@ jobs:
           path: release_assets/*
 
   release:
-    name: Publish GitHub Release
-    needs: build-and-test
+    name: Publish GitHub Release (Linux & Windows)
+    needs: build-core
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
-      - name: Download all platform artifacts
+      - name: Download Linux & Windows artifacts
         uses: actions/download-artifact@v4
         with:
           path: all_assets
@@ -92,4 +83,35 @@ jobs:
         with:
           files: all_assets/*
           generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') || contains(github.ref_name, 'rc') }}
+
+  build-macos:
+    name: Test, Build & Attach macOS (.app)
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    continue-on-error: true
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyinstaller
+      - name: Run full test suite (offscreen)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m unittest discover -s tests -v
+      - name: Build macOS app bundle
+        run: pyinstaller --clean --noconfirm NASMonitor.spec
+      - name: Package macOS app bundle
+        run: |
+          mkdir -p release_assets
+          ditto -c -k --sequesterRsrc --keepParent dist/NASMonitor.app release_assets/NASMonitor-macos.app.zip
+      - name: Attach macOS asset to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release_assets/NASMonitor-macos.app.zip
           prerelease: ${{ contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') || contains(github.ref_name, 'rc') }}
