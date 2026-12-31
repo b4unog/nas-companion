@@ -280,13 +280,14 @@ class TestV4Universal(unittest.TestCase):
         app.processEvents()
 
     def test_history_pre_v2_migration_no_false_ata_degradation(self) -> None:
+        from contextlib import closing
         import sqlite3
 
         with tempfile.TemporaryDirectory() as tmp:
             db_path = Path(tmp) / "metrics.db"
             store = MetricsHistoryStore(db_path=db_path)
             # Simulate a pre-v2 migrated row where status_level is '' and ata_error_count defaulted to 0
-            with sqlite3.connect(db_path) as conn:
+            with closing(sqlite3.connect(db_path)) as conn:
                 conn.execute(
                     """
                     INSERT INTO disk_metrics
@@ -297,6 +298,7 @@ class TestV4Universal(unittest.TestCase):
                     """,
                     (1700000000.0,),
                 )
+                conn.commit()
             # Now v4 records a healthy SSD that always had 1 historical ATA error and status_level='green'
             snap = {
                 "disks": [
