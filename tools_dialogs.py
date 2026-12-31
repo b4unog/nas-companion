@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+import webbrowser
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
@@ -32,6 +33,7 @@ from PySide6.QtWidgets import (
     QDialogButtonBox,
     QFileDialog,
     QFormLayout,
+    QFrame,
     QHBoxLayout,
     QLabel,
     QLineEdit,
@@ -40,17 +42,20 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPlainTextEdit,
     QPushButton,
+    QScrollArea,
     QSpinBox,
+    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
 
 import commands
+from core.app_info import build_about_snapshot, format_diagnostics_text
 import i18n
 import paths
 import resources
 from config import AppConfig, missing_connection_fields
-from workers import ActionWorker, ConnectionTestWorker, NetworkDiscoveryWorker
+from workers import ActionWorker, ConnectionTestWorker, NetworkDiscoveryWorker, UpdateCheckWorker
 
 logger = logging.getLogger("nasmonitor.tools")
 
@@ -695,24 +700,273 @@ class OnboardingDialog(QDialog):
 
 
 # --------------------------------------------------------------------------- #
-# Lightweight GitHub Releases Update Checker
+# Dynamic Self-Updating About Dialog (mirrors pdf_report modular pattern)
+# --------------------------------------------------------------------------- #
+class AboutDialog(QDialog):
+    """Dynamic About dialog populated live from ``core.app_info.build_about_snapshot``."""
+
+    def __init__(self, config: Optional[AppConfig] = None, parent: Optional[QWidget] = None) -> None:
+        super().__init__(parent)
+        self._config = config or AppConfig()
+        self._snapshot = build_about_snapshot(self._config)
+        self._update_worker: Optional[UpdateCheckWorker] = None
+        self._found_update_url: str = ""
+
+        self.setWindowTitle(
+            f"{i18n.tr('about.title')} — {self._snapshot['app_name']} v{self._snapshot['version']}"
+        )
+        screen = QApplication.primaryScreen()
+        if screen is not None:
+            avail = screen.availableGeometry()
+            self.resize(min(680, int(avail.width() * 0.72)), min(560, int(avail.height() * 0.76)))
+        else:
+            self.resize(640, 520)
+
+        root = QVBoxLayout(self)
+        root.setContentsMargins(16, 16, 16, 14)
+        root.setSpacing(12)
+
+        # Header with app icon, title, version pill & companion tagline
+        hdr_row = QHBoxLayout()
+        hdr_row.setSpacing(14)
+
+        icon_lbl = QLabel()
+        icon_lbl.setFixedSize(56, 56)
+        icon_lbl.setPixmap(resources.app_icon().pixmap(52, 52))
+        hdr_row.addWidget(icon_lbl, 0, Qt.AlignmentFlag.AlignTop)
+
+        title_col = QVBoxLayout()
+        title_col.setSpacing(3)
+        title_lbl = QLabel(f"{self._snapshot['app_name']}  v{self._snapshot['version']}")
+        title_lbl.setObjectName("PageHeaderTitle")
+        tagline_lbl = QLabel(self._snapshot["tagline"])
+        tagline_lbl.setObjectName("PageHeaderSubtitle")
+        tagline_lbl.setWordWrap(True)
+
+        stats = self._snapshot["dynamic_stats"]
+        stats_lbl = QLabel(
+            f"{self._snapshot['license']}  ·  "
+            f"{stats['themes']} temas  ·  "
+            f"{stats['languages']} idiomas  ·  "
+            f"{stats['web_presets']} presets web  ·  "
+            f"{stats['pdf_sections']} módulos PDF"
+        )
+        stats_lbl.setObjectName("CardHintLabel")
+        stats_lbl.setWordWrap(True)
+
+        title_col.addWidget(title_lbl)
+        title_col.addWidget(tagline_lbl)
+        title_col.addWidget(stats_lbl)
+        hdr_row.addLayout(title_col, 1)
+        root.addLayout(hdr_row)
+
+        # 3 clean tabs: Overview & Features | What's New | System & License
+        self.tabs = QTabWidget()
+        self.tabs.addTab(self._build_overview_tab(), i18n.tr("about.tab_overview"))
+        self.tabs.addTab(self._build_changelog_tab(), i18n.tr("about.tab_changelog"))
+        self.tabs.addTab(self._build_system_tab(), i18n.tr("about.tab_system"))
+        root.addWidget(self.tabs, 1)
+
+        # Update status banner line
+        self.update_status_lbl = QLabel("")
+        self.update_status_lbl.setObjectName("CardHintLabel")
+        self.update_status_lbl.setWordWrap(True)
+        root.addWidget(self.update_status_lbl)
+
+        # Action footer
+        footer = QHBoxLayout()
+        footer.setSpacing(8)
+
+        self.github_btn = QPushButton(i18n.tr("about.open_github"))
+        self.github_btn.clicked.connect(self._on_open_github)
+
+        self.check_upd_btn = QPushButton(i18n.tr("about.check_updates"))
+        self.check_upd_btn.setObjectName("ActionButton")
+        self.check_upd_btn.clicked.connect(self._on_check_updates)
+
+        self.copy_btn = QPushButton(i18n.tr("about.copy_diag"))
+        self.copy_btn.clicked.connect(self._on_copy_diagnostics)
+
+        close_btn = QPushButton(i18n.tr("act.close"))
+        close_btn.setObjectName("PrimaryButton")
+        close_btn.clicked.connect(self.accept)
+
+        footer.addWidget(self.github_btn)
+        footer.addWidget(self.check_upd_btn)
+        footer.addWidget(self.copy_btn)
+        footer.addStretch(1)
+        footer.addWidget(close_btn)
+        root.addLayout(footer)
+
+    def _build_overview_tab(self) -> QWidget:
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        inner = QWidget()
+        lay = QVBoxLayout(inner)
+        lay.setContentsMargins(6, 8, 6, 8)
+        lay.setSpacing(10)
+
+        desc = QLabel(self._snapshot["description"])
+        desc.setObjectName("InfoBanner")
+        desc.setWordWrap(True)
+        lay.addWidget(desc)
+
+        for cap in self._snapshot["capabilities"]:
+            card = QFrame()
+            card.setObjectName("MacCard")
+            c_lay = QVBoxLayout(card)
+            c_lay.setContentsMargins(10, 8, 10, 8)
+            c_lay.setSpacing(3)
+            t = QLabel(f"{cap.icon}  {cap.title}")
+            t.setStyleSheet("font-weight: 600;")
+            d = QLabel(cap.description)
+            d.setObjectName("CardHintLabel")
+            d.setWordWrap(True)
+            c_lay.addWidget(t)
+            c_lay.addWidget(d)
+            lay.addWidget(card)
+
+        lay.addStretch(1)
+        scroll.setWidget(inner)
+        return scroll
+
+    def _build_changelog_tab(self) -> QWidget:
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        inner = QWidget()
+        lay = QVBoxLayout(inner)
+        lay.setContentsMargins(6, 8, 6, 8)
+        lay.setSpacing(10)
+
+        for ver, items in self._snapshot["release_notes"]:
+            box = QFrame()
+            box.setObjectName("MacCard")
+            b_lay = QVBoxLayout(box)
+            b_lay.setContentsMargins(10, 8, 10, 8)
+            b_lay.setSpacing(4)
+            badge = " (atual)" if ver == self._snapshot["version"] else ""
+            vh = QLabel(f"v{ver}{badge}")
+            vh.setStyleSheet("font-weight: 700;")
+            b_lay.addWidget(vh)
+            for bullet in items:
+                bl = QLabel(f"• {bullet}")
+                bl.setWordWrap(True)
+                b_lay.addWidget(bl)
+            lay.addWidget(box)
+
+        lay.addStretch(1)
+        scroll.setWidget(inner)
+        return scroll
+
+    def _build_system_tab(self) -> QWidget:
+        page = QWidget()
+        lay = QVBoxLayout(page)
+        lay.setContentsMargins(8, 10, 8, 8)
+        lay.setSpacing(10)
+
+        rt = self._snapshot["runtime"]
+        form = QFormLayout()
+        form.setSpacing(8)
+        for label, value in (
+            ("Versão:", f"v{self._snapshot['version']}"),
+            ("Sistema Operacional:", rt["os"]),
+            ("Python:", rt["python"]),
+            ("Interface (Qt):", rt["qt"]),
+            ("Modo de Execução:", rt["mode"]),
+            ("Pasta de Dados:", rt["data_dir"]),
+            ("Repositório:", self._snapshot["repo_url"]),
+            ("Licença:", self._snapshot["license"]),
+        ):
+            val_lbl = QLabel(str(value))
+            val_lbl.setWordWrap(True)
+            val_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            form.addRow(label, val_lbl)
+        lay.addLayout(form)
+
+        priv_note = QLabel(
+            "🔒 Privacidade: o NAS Monitor conecta-se diretamente à sua NAS via SSH local/VPN, "
+            "criptografa senhas/tokens localmente com Fernet (permissão 0600) e não envia nenhuma telemetria."
+        )
+        priv_note.setObjectName("InfoBanner")
+        priv_note.setWordWrap(True)
+        lay.addWidget(priv_note)
+        lay.addStretch(1)
+        return page
+
+    def _on_open_github(self) -> None:
+        url = self._found_update_url or self._snapshot.get("repo_url", "")
+        if url:
+            webbrowser.open(url)
+
+    def _on_copy_diagnostics(self) -> None:
+        cb = QApplication.clipboard()
+        if cb is not None:
+            cb.setText(format_diagnostics_text(self._snapshot))
+            self.update_status_lbl.setText(f"✅ {i18n.tr('about.copied')}")
+
+    def _on_check_updates(self) -> None:
+        if self._update_worker and self._update_worker.isRunning():
+            return
+        repo = self._snapshot.get("repo", "")
+        if not repo or "/" not in repo:
+            self.update_status_lbl.setText("Nenhum repositório GitHub configurado.")
+            return
+        self.check_upd_btn.setEnabled(False)
+        self.update_status_lbl.setText(f"Consultando GitHub Releases ({repo})...")
+        self._got_update = False
+        self._update_worker = UpdateCheckWorker(repo, self._snapshot["version"], parent=self)
+        self._update_worker.update_available.connect(self._on_update_found)
+        self._update_worker.finished.connect(self._on_update_check_done)
+        self._update_worker.start()
+
+    def _on_update_found(self, tag: str, url: str) -> None:
+        self._got_update = True
+        self._found_update_url = url
+        self.update_status_lbl.setText(
+            f"⬆️ Nova versão disponível: {tag} — clique em '{i18n.tr('about.open_github')}' para baixar."
+        )
+        self.update_status_lbl.setStyleSheet(
+            f"color: {resources.semantic_color('ok', self._config.theme)}; font-weight: 600;"
+        )
+
+    def _on_update_check_done(self) -> None:
+        self.check_upd_btn.setEnabled(True)
+        if not getattr(self, "_got_update", False):
+            self.update_status_lbl.setText(f"✅ {i18n.tr('about.up_to_date')}")
+            self.update_status_lbl.setStyleSheet("")
+
+    def closeEvent(self, event) -> None:  # noqa: N802
+        if self._update_worker and self._update_worker.isRunning():
+            self._update_worker.quit()
+            self._update_worker.wait(1500)
+        super().closeEvent(event)
+
+
+# --------------------------------------------------------------------------- #
+# Lightweight GitHub Releases Update Checker (supports stable + beta releases)
 # --------------------------------------------------------------------------- #
 def check_github_latest_release(repo: str = "", timeout: float = 4.0) -> Optional[Tuple[str, str]]:
-    """Query GitHub latest release if ``repo`` (``owner/name``) is configured.
-
-    Returns ``(latest_tag, html_url)`` or ``None`` if unreachable/unconfigured.
-    """
+    """Query GitHub latest release (falling back to latest pre-release) for ``owner/name``."""
     if not repo or "/" not in repo:
         return None
-    url = f"https://api.github.com/repos/{repo}/releases/latest"
-    req = urllib.request.Request(url, headers={"User-Agent": f"NASMonitor/{paths.APP_VERSION}"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            tag = str(data.get("tag_name") or "").strip()
-            html_url = str(data.get("html_url") or "").strip()
-            if tag:
-                return tag, html_url
-    except Exception:
-        return None
+    headers = {"User-Agent": f"NASMonitor/{paths.APP_VERSION}"}
+    endpoints = (
+        f"https://api.github.com/repos/{repo}/releases/latest",
+        f"https://api.github.com/repos/{repo}/releases?per_page=1",
+    )
+    for url in endpoints:
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = json.loads(resp.read().decode("utf-8"))
+                data = raw[0] if isinstance(raw, list) and raw else raw
+                if isinstance(data, dict):
+                    tag = str(data.get("tag_name") or "").strip()
+                    html_url = str(data.get("html_url") or "").strip()
+                    if tag:
+                        return tag, html_url
+        except Exception:
+            continue
     return None

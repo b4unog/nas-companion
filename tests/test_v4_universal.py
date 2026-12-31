@@ -519,6 +519,40 @@ class TestV4Universal(unittest.TestCase):
         card.deleteLater()
         app.processEvents()
 
+    def test_dynamic_about_info_registry_and_dialog(self) -> None:
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PySide6.QtWidgets import QApplication
+        import core.app_info as app_info
+        import paths
+
+        snap = app_info.build_about_snapshot(cfg_mod.AppConfig())
+        self.assertEqual(snap["version"], paths.APP_VERSION)
+        self.assertEqual(snap["release_notes"][0][0], paths.APP_VERSION)
+        self.assertGreaterEqual(snap["dynamic_stats"]["themes"], 4)
+        self.assertGreaterEqual(snap["dynamic_stats"]["pdf_sections"], 10)
+        self.assertIn("b4unog/nas-monitor", snap["repo_url"])
+
+        # Extensible capability registry updates dynamically like pdf_report
+        orig_len = len(app_info.REGISTERED_CAPABILITIES)
+        try:
+            app_info.register_capability("test_cap", "🧪", "Módulo Teste", "Descrição dinâmica")
+            snap2 = app_info.build_about_snapshot()
+            self.assertEqual(len(snap2["capabilities"]), orig_len + 1)
+            diag_txt = app_info.format_diagnostics_text(snap2)
+            self.assertIn(paths.APP_VERSION, diag_txt)
+        finally:
+            app_info.REGISTERED_CAPABILITIES[:] = [
+                c for c in app_info.REGISTERED_CAPABILITIES if c.key != "test_cap"
+            ]
+
+        app = QApplication.instance() or QApplication([])
+        dlg = tools_dialogs.AboutDialog(cfg_mod.AppConfig())
+        self.assertIn(paths.APP_VERSION, dlg.windowTitle())
+        self.assertEqual(dlg.tabs.count(), 3)
+        dlg.close()
+        dlg.deleteLater()
+        app.processEvents()
+
 
 if __name__ == "__main__":
     unittest.main()

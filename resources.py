@@ -139,6 +139,7 @@ ICON_CODE = "fa5s.code"
 ICON_LOGS = "fa5s.file-alt"
 ICON_PLUS = "fa5s.plus"
 ICON_FOLDER = "fa5s.folder"
+ICON_INFO = "fa5s.info-circle"
 
 # Crisp rounded Phosphor icon mappings for the umbrelOS ("Umbrela") theme
 _UMBRELLA_ICON_MAP: Dict[str, str] = {
@@ -172,6 +173,7 @@ _UMBRELLA_ICON_MAP: Dict[str, str] = {
     ICON_LOGS: "ph.file-text",
     ICON_PLUS: "ph.plus",
     ICON_FOLDER: "ph.folder",
+    ICON_INFO: "ph.info",
 }
 
 DEFAULT_FALLBACK_ICON = "fa5s.server"

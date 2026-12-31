@@ -17,7 +17,7 @@ from pathlib import Path
 APP_NAME = "NAS Monitor"
 # Versioning convention: while in testing, bump only the `-beta.N` suffix
 # (e.g. 4.1.0-beta.1 -> 4.1.0-beta.2) and drop `-beta.N` only for stable releases.
-APP_VERSION = "4.1.0-beta.4"
+APP_VERSION = "4.1.0-beta.5"
 
 
 def is_frozen() -> bool:

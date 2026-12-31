@@ -103,6 +103,7 @@ class MainWindow(QMainWindow):
         self.dashboard.snippets_requested.connect(self.open_snippets)
         self.dashboard.configure_connection_requested.connect(self._on_configure_connection_requested)
         self.dashboard.retry_connection_requested.connect(self.force_refresh)
+        self.dashboard.about_requested.connect(self.open_about)
         self.dashboard.history_widget.range_changed.connect(lambda _r: self._refresh_history_view())
         self.setCentralWidget(self.dashboard)
 
@@ -353,6 +354,9 @@ class MainWindow(QMainWindow):
         self._tray_web_action = QAction(i18n.tr("tray.open_web"), self)
         self._tray_web_action.triggered.connect(self.open_omv_in_browser)
 
+        self._tray_about_action = QAction(i18n.tr("tray.about"), self)
+        self._tray_about_action.triggered.connect(self.open_about)
+
         self._tray_quit_action = QAction(i18n.tr("tray.quit"), self)
         self._tray_quit_action.triggered.connect(self._quit_application)
 
@@ -361,6 +365,7 @@ class MainWindow(QMainWindow):
         menu.addAction(self._tray_wol_action)
         menu.addAction(self._tray_web_action)
         menu.addSeparator()
+        menu.addAction(self._tray_about_action)
         menu.addAction(self._tray_quit_action)
 
         self.tray_icon.setContextMenu(menu)
@@ -858,6 +863,11 @@ class MainWindow(QMainWindow):
         dlg = tools_dialogs.SnippetsDialog(self._config, on_snippets_changed=_save_snippets, parent=self)
         resources.exec_dismissible_dialog(dlg, self)
 
+    def open_about(self) -> None:
+        """Open the dynamic, self-updating About dialog."""
+        dlg = tools_dialogs.AboutDialog(self._config, parent=self)
+        resources.exec_dismissible_dialog(dlg, self)
+
     def switch_profile(self, profile_id: str) -> None:
         """Switch active NAS profile from the sidebar selector and reconnect."""
         if not profile_id or profile_id == self._config.active_profile_id:
@@ -914,6 +924,7 @@ class MainWindow(QMainWindow):
             self._tray_show_action.setText(i18n.tr("tray.show"))
             self._tray_wol_action.setText(i18n.tr("tray.wol"))
             self._tray_web_action.setText(i18n.tr("tray.open_web"))
+            self._tray_about_action.setText(i18n.tr("tray.about"))
             self._tray_quit_action.setText(i18n.tr("tray.quit"))
         if hasattr(self, "alerts_btn"):
             self._refresh_alerts_button()

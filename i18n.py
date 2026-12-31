@@ -38,6 +38,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
     "nav.appearance": {"pt_BR": "Aparência && Idioma", "en": "Appearance && Language", "es": "Apariencia && Idioma"},
     "nav.terminal": {"pt_BR": "Terminal SSH", "en": "SSH Terminal", "es": "Terminal SSH"},
     "nav.snippets": {"pt_BR": "Comandos Rápidos", "en": "Quick Snippets", "es": "Comandos Rápidos"},
+    "nav.about": {"pt_BR": "Sobre", "en": "About", "es": "Acerca de"},
 
     # Page headers
     "page.overview.title": {"pt_BR": "Visão Geral", "en": "Overview", "es": "Vista General"},
@@ -82,6 +83,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
     "tray.show": {"pt_BR": "Mostrar Painel", "en": "Show Dashboard", "es": "Mostrar Panel"},
     "tray.wol": {"pt_BR": "Ligar NAS (Wake-on-LAN)", "en": "Wake NAS (Wake-on-LAN)", "es": "Encender NAS (WoL)"},
     "tray.open_web": {"pt_BR": "Abrir Painel Web", "en": "Open Web Panel", "es": "Abrir Panel Web"},
+    "tray.about": {"pt_BR": "Sobre o NAS Monitor", "en": "About NAS Monitor", "es": "Acerca de NAS Monitor"},
     "tray.quit": {"pt_BR": "Sair", "en": "Quit", "es": "Salir"},
     "status.online": {"pt_BR": "Online", "en": "Online", "es": "En línea"},
     "status.offline": {"pt_BR": "Offline", "en": "Offline", "es": "Desconectado"},
@@ -145,6 +147,17 @@ _STRINGS: Dict[str, Dict[str, str]] = {
     "act.smb_shares": {"pt_BR": "Pastas SMB", "en": "SMB Shares", "es": "Carpetas SMB"},
     "act.open_smb_root": {"pt_BR": "Abrir raiz SMB da NAS", "en": "Open NAS SMB root", "es": "Abrir raíz SMB del NAS"},
     "tb.update_avail": {"pt_BR": "Atualizar ({tag})", "en": "Update ({tag})", "es": "Actualizar ({tag})"},
+
+    # About dialog
+    "about.title": {"pt_BR": "Sobre", "en": "About", "es": "Acerca de"},
+    "about.tab_overview": {"pt_BR": "Visão Geral && Recursos", "en": "Overview && Features", "es": "Resumen && Funciones"},
+    "about.tab_changelog": {"pt_BR": "Novidades", "en": "What's New", "es": "Novedades"},
+    "about.tab_system": {"pt_BR": "Sistema && Licença", "en": "System && License", "es": "Sistema && Licencia"},
+    "about.check_updates": {"pt_BR": "Verificar Atualizações", "en": "Check for Updates", "es": "Buscar Actualizaciones"},
+    "about.open_github": {"pt_BR": "Abrir no GitHub", "en": "Open on GitHub", "es": "Abrir en GitHub"},
+    "about.copy_diag": {"pt_BR": "Copiar Diagnóstico", "en": "Copy Diagnostics", "es": "Copiar Diagnóstico"},
+    "about.copied": {"pt_BR": "Informações copiadas para a área de transferência.", "en": "Diagnostics copied to clipboard.", "es": "Diagnóstico copiado al portapapeles."},
+    "about.up_to_date": {"pt_BR": "Você já está usando a versão mais recente.", "en": "You are already on the latest version.", "es": "Ya estás usando la versión más reciente."},
 
     # Connection banner & privilege badge
     "banner.missing_prefix": {"pt_BR": "⚙️ Configuração pendente: ", "en": "⚙️ Setup required: ", "es": "⚙️ Configuración pendiente: "},

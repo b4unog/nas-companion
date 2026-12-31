@@ -1639,6 +1639,7 @@ class Dashboard(QWidget):
     snippets_requested = Signal()
     configure_connection_requested = Signal()
     retry_connection_requested = Signal()
+    about_requested = Signal()
 
     CPU_TEMP_ALERT_C = 70.0
     DISK_TEMP_ALERT_C = 50.0
@@ -1809,6 +1810,16 @@ class Dashboard(QWidget):
 
         layout.addStretch(1)
 
+        self.about_btn = QPushButton(f"  {i18n.tr('nav.about')}")
+        self.about_btn.setObjectName("NavItem")
+        self.about_btn.setCursor(Qt.PointingHandCursor)
+        self.about_btn.setIcon(
+            resources.theme_icon(resources.ICON_INFO, self._theme, resources.icon_color_for_theme(self._theme))
+        )
+        self.about_btn.setToolTip("Sobre o NAS Monitor — recursos, novidades, licença e atualizações")
+        self.about_btn.clicked.connect(self.about_requested.emit)
+        layout.addWidget(self.about_btn)
+
         self._sidebar_footer = QLabel(f"{paths.APP_NAME} v{paths.APP_VERSION}")
         self._sidebar_footer.setObjectName("SidebarFooter")
         layout.addWidget(self._sidebar_footer)
@@ -1905,6 +1916,8 @@ class Dashboard(QWidget):
         for lbl_t, lbl_s, tk, sk in self._page_headers:
             lbl_t.setText(i18n.tr(tk))
             lbl_s.setText(i18n.tr(sk))
+        if hasattr(self, "about_btn"):
+            self.about_btn.setText(f"  {i18n.tr('nav.about')}")
         self.control_panel.apply_language()
 
     def _select_page(self, index: int) -> None:
@@ -2059,6 +2072,9 @@ class Dashboard(QWidget):
         for btn, icon_name, _key in self._shortcut_buttons:
             btn.setIcon(resources.theme_icon(icon_name, self._theme, ico_color))
             btn.setIconSize(nav_sz)
+        if hasattr(self, "about_btn"):
+            self.about_btn.setIcon(resources.theme_icon(resources.ICON_INFO, self._theme, ico_color))
+            self.about_btn.setIconSize(nav_sz)
 
         accent = resources.UMBREL_ACCENT_LIGHT if is_umbrella else resources.ACCENT_COLOR
         if hasattr(self, "_wol_diag_btn"):
