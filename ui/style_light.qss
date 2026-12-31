@@ -1,0 +1,600 @@
+/* NAS Monitor v2.0 — macOS Sequoia Light Theme */
+
+QWidget {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    font-family: "SF Pro Text", "Inter", "Segoe UI", "Ubuntu", "Noto Sans", sans-serif;
+    font-size: 13px;
+}
+
+QMainWindow,
+QScrollArea#DashboardScroll,
+QWidget#DashboardContainer,
+QStackedWidget#MainPages {
+    background-color: #f5f5f7;
+}
+
+QWidget#TransparentBox,
+QGroupBox QLabel {
+    background-color: transparent;
+}
+
+/* ==================== Top Toolbar ==================== */
+QToolBar {
+    background-color: #ffffff;
+    border: none;
+    border-bottom: 1px solid #e2e4e9;
+    padding: 6px 10px;
+    spacing: 6px;
+}
+
+QToolBar QLabel#TitleLabel {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1d1d1f;
+    padding-left: 4px;
+    background: transparent;
+}
+
+QToolBar QLabel#IpLabel {
+    color: #6e6e73;
+    font-size: 12px;
+    background: transparent;
+}
+
+QLabel#StatusOnline {
+    color: #15803d;
+    font-weight: 700;
+    font-size: 12px;
+    background-color: #e7f8ed;
+    border: 1px solid #a7e3bc;
+    border-radius: 10px;
+    padding: 2px 10px;
+}
+
+QLabel#StatusOffline {
+    color: #c7282e;
+    font-weight: 700;
+    font-size: 12px;
+    background-color: #fdecec;
+    border: 1px solid #f5b9bc;
+    border-radius: 10px;
+    padding: 2px 10px;
+}
+
+/* ==================== macOS Navigation Sidebar ==================== */
+QFrame#NavSidebar {
+    background-color: #eceef2;
+    border-right: 1px solid #dcdfe6;
+}
+
+QLabel#SidebarSectionLabel {
+    color: #86868b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    padding: 6px 10px 2px 10px;
+    background: transparent;
+}
+
+QLabel#SidebarFooter {
+    color: #86868b;
+    font-size: 11px;
+    padding: 4px 10px;
+    background: transparent;
+}
+
+QPushButton#NavItem {
+    background-color: transparent;
+    color: #3a3a3c;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+QPushButton#NavItem:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #1d1d1f;
+}
+
+QPushButton#NavItem[active="true"] {
+    background-color: #0071e3;
+    color: #ffffff;
+    border: 1px solid #0066cc;
+    font-weight: 600;
+}
+
+QLabel#PageHeaderTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1d1d1f;
+    background: transparent;
+}
+
+QLabel#PageHeaderSubtitle {
+    font-size: 12px;
+    color: #6e6e73;
+    background: transparent;
+}
+
+/* ==================== Badges & Typography ==================== */
+QLabel#BadgeOnline {
+    font-weight: 700;
+    color: #15803d;
+    background-color: #e7f8ed;
+    border: 1px solid #a7e3bc;
+    border-radius: 10px;
+    padding: 3px 10px;
+    font-size: 12px;
+}
+
+QLabel#BadgeOffline {
+    font-weight: 700;
+    color: #c7282e;
+    background-color: #fdecec;
+    border: 1px solid #f5b9bc;
+    border-radius: 10px;
+    padding: 3px 10px;
+    font-size: 12px;
+}
+
+QLabel#HeroTitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1d1d1f;
+    background: transparent;
+}
+
+QLabel#HeroSubtitle {
+    font-size: 12px;
+    color: #6e6e73;
+    background: transparent;
+}
+
+QLabel#CardRowLabel {
+    color: #6e6e73;
+    font-size: 12px;
+    background: transparent;
+}
+
+QLabel#CardValueLabel {
+    font-weight: 600;
+    color: #1d1d1f;
+    font-size: 12px;
+    background: transparent;
+}
+
+QLabel#CardHintLabel {
+    color: #86868b;
+    font-size: 11px;
+    font-style: italic;
+    background: transparent;
+}
+
+QLabel#AlertBanner {
+    background-color: #fdecec;
+    color: #b42329;
+    font-weight: 600;
+    border: 1px solid #e0393e;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+/* ==================== macOS Elevated Cards ==================== */
+QFrame#MacCard {
+    background-color: #ffffff;
+    border: 1px solid #e1e4ea;
+    border-radius: 12px;
+}
+
+QFrame#ControlPanelCard {
+    background-color: #ffffff;
+    border: 1px solid #cfd8e8;
+    border-radius: 12px;
+}
+
+QLabel#MacCardTitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1d1d1f;
+    background: transparent;
+}
+
+QFrame#CardSeparator {
+    background-color: #eceef2;
+    max-height: 1px;
+    min-height: 1px;
+}
+
+QGroupBox {
+    background-color: #ffffff;
+    border: 1px solid #e1e4ea;
+    border-radius: 10px;
+    margin-top: 12px;
+    padding: 14px 10px 10px 10px;
+    font-weight: 600;
+    font-size: 12px;
+    color: #0071e3;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 12px;
+    padding: 1px 8px;
+    background-color: #f3f5f9;
+    border: 1px solid #dfe3eb;
+    border-radius: 6px;
+    color: #0071e3;
+}
+
+/* ==================== Buttons ==================== */
+QPushButton {
+    background-color: #ffffff;
+    color: #1d1d1f;
+    border: 1px solid #d2d6de;
+    border-radius: 8px;
+    padding: 6px 13px;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background-color: #f0f6ff;
+    border-color: #0071e3;
+}
+
+QPushButton:pressed {
+    background-color: #e4eefc;
+}
+
+QPushButton:disabled {
+    background-color: #f2f3f5;
+    color: #a1a6b0;
+    border-color: #e3e5ea;
+}
+
+QPushButton#WolButton {
+    background-color: #1a9c52;
+    color: #ffffff;
+    border: 1px solid #158042;
+    font-weight: 700;
+    padding: 7px 16px;
+}
+
+QPushButton#WolButton:hover {
+    background-color: #148544;
+}
+
+QPushButton#ActionButton {
+    background-color: #edf5ff;
+    color: #0066cc;
+    border: 1px solid #7ab8ff;
+    font-weight: 600;
+    padding: 7px 14px;
+}
+
+QPushButton#ActionButton:hover {
+    background-color: #dcecff;
+    border-color: #0071e3;
+}
+
+QPushButton#ActionButton:disabled {
+    background-color: #f2f3f5;
+    color: #a1a6b0;
+    border-color: #e3e5ea;
+}
+
+QPushButton#ServiceLinkButton {
+    background-color: #f8f9fb;
+    color: #1d1d1f;
+    border: 1px solid #dcdfe6;
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+}
+
+QPushButton#ServiceLinkButton:hover {
+    background-color: #eef5ff;
+    border-color: #0071e3;
+}
+
+QPushButton#DangerButton {
+    background-color: #fff2f2;
+    color: #c7282e;
+    border: 1px solid #f09c9f;
+    font-weight: 600;
+    padding: 7px 14px;
+}
+
+QPushButton#DangerButton:hover {
+    background-color: #fde2e2;
+    border-color: #e0393e;
+}
+
+QPushButton#DangerButton:disabled {
+    background-color: #f6f3f3;
+    color: #b8989a;
+    border-color: #e6d8d9;
+}
+
+QPushButton#SmallActionBtn {
+    padding: 4px 12px;
+    font-size: 12px;
+    border-radius: 6px;
+    min-height: 24px;
+}
+
+QPushButton#AlertsButtonActive {
+    background-color: #fff4df;
+    color: #9a5b00;
+    border: 1px solid #f0a020;
+    font-weight: 700;
+}
+
+QPushButton#AlertsButtonActive:hover {
+    background-color: #ffe8bd;
+}
+
+/* ==================== Progress Bars ==================== */
+QProgressBar {
+    background-color: #e8eaef;
+    border: 1px solid #d5d9e2;
+    border-radius: 7px;
+    text-align: center;
+    color: #1d1d1f;
+    font-weight: 700;
+    font-size: 11px;
+    min-height: 18px;
+    max-height: 18px;
+}
+
+QProgressBar::chunk {
+    background-color: #28a745;
+    border-radius: 6px;
+}
+
+QProgressBar[severity="warning"]::chunk {
+    background-color: #f0a020;
+}
+
+QProgressBar[severity="danger"]::chunk {
+    background-color: #e0393e;
+}
+
+/* ==================== Tables ==================== */
+QTableWidget {
+    background-color: #ffffff;
+    alternate-background-color: #f8f9fb;
+    gridline-color: #ebedf2;
+    border: 1px solid #e1e4ea;
+    border-radius: 8px;
+    color: #1d1d1f;
+    font-size: 12px;
+    selection-background-color: #dcecff;
+}
+
+QTableWidget::item {
+    padding: 5px 6px;
+}
+
+QHeaderView::section {
+    background-color: #f3f5f8;
+    color: #555966;
+    padding: 7px 6px;
+    border: none;
+    border-bottom: 1px solid #dfe3eb;
+    font-weight: 600;
+    font-size: 11px;
+}
+
+/* ==================== Settings Sidebar ==================== */
+QListWidget#SettingsNav {
+    background-color: #eceef2;
+    border: 1px solid #dcdfe6;
+    border-radius: 10px;
+    padding: 6px;
+    outline: 0;
+}
+
+QListWidget#SettingsNav::item {
+    color: #3a3a3c;
+    border-radius: 7px;
+    padding: 9px 10px;
+    margin: 2px 0;
+    font-weight: 500;
+}
+
+QListWidget#SettingsNav::item:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #1d1d1f;
+}
+
+QListWidget#SettingsNav::item:selected {
+    background-color: #0071e3;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ==================== Inputs, Tabs, Scrollbars, StatusBar ==================== */
+QDialog {
+    background-color: #f5f5f7;
+}
+
+QLineEdit, QSpinBox, QDoubleSpinBox, QTimeEdit, QComboBox, QPlainTextEdit {
+    background-color: #ffffff;
+    border: 1px solid #cfd4de;
+    border-radius: 7px;
+    padding: 5px 8px;
+    color: #1d1d1f;
+}
+
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QTimeEdit:focus, QComboBox:focus, QPlainTextEdit:focus {
+    border-color: #0071e3;
+}
+
+QCheckBox {
+    spacing: 7px;
+    background: transparent;
+}
+
+QCheckBox::indicator {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1px solid #bcc3d0;
+    background-color: #ffffff;
+}
+
+QCheckBox::indicator:hover {
+    border-color: #0071e3;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #0071e3;
+    border-color: #0071e3;
+}
+
+QTabWidget::pane {
+    border: 1px solid #dfe3eb;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+QTabBar::tab {
+    background: #eceef2;
+    padding: 8px 16px;
+    color: #5b6474;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background: #ffffff;
+    color: #0071e3;
+    font-weight: 600;
+}
+
+QStatusBar {
+    background-color: #ffffff;
+    color: #6e6e73;
+    border-top: 1px solid #e2e4e9;
+    font-size: 11px;
+}
+
+QStatusBar QLabel {
+    background: transparent;
+    color: #6e6e73;
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical {
+    background: #c5cad4;
+    border-radius: 4px;
+    min-height: 28px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #0071e3;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    height: 0;
+    width: 0;
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 8px;
+    margin: 2px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #c5cad4;
+    border-radius: 4px;
+}
+
+QToolTip {
+    background-color: #ffffff;
+    color: #1d1d1f;
+    border: 1px solid #cfd4de;
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+
+/* ============================================================================
+   v4.0.0 Universal Polish: QMenu, QComboBox popup, QListWidget, InfoBanner & WCAG
+   ============================================================================ */
+QMenu {
+    background-color: #ffffff;
+    color: #1d1d1f;
+    border: 1px solid #d2d2d7;
+    border-radius: 8px;
+    padding: 4px;
+}
+QMenu::item {
+    padding: 6px 14px;
+    border-radius: 5px;
+}
+QMenu::item:selected {
+    background-color: #0066cc;
+    color: #ffffff;
+}
+QComboBox QAbstractItemView, QListWidget {
+    background-color: #ffffff;
+    color: #1d1d1f;
+    border: 1px solid #d2d2d7;
+    selection-background-color: #0066cc;
+    selection-color: #ffffff;
+    outline: 0;
+}
+QLabel#InfoBanner, QFrame#InfoBanner {
+    background-color: #eaf3ff;
+    color: #0b4f8c;
+    border: 1px solid #7ab3ef;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+QFrame#ConnectionErrorBanner {
+    background-color: #fef2f2;
+    border: 1px solid #dc2626;
+    border-radius: 10px;
+    margin: 10px 16px 0px 16px;
+}
+QFrame#ConnectionErrorBanner QLabel {
+    color: #7f1d1d;
+    background: transparent;
+}
+QPushButton#PowerMenuButton {
+    border: 1px solid rgba(199, 40, 46, 0.32);
+    padding-right: 14px;
+}
+QPushButton#PowerMenuButton:hover {
+    background-color: rgba(199, 40, 46, 0.08);
+    border-color: #c7282e;
+}
+QProgressBar {
+    color: #1d1d1f;
+    font-weight: 600;
+}
+QProgressBar[level="danger"]::chunk {
+    background-color: #f87171;
+}
+QProgressBar[level="warning"]::chunk {
+    background-color: #fbbf24;
+}
+QProgressBar[level="ok"]::chunk {
+    background-color: #4ade80;
+}

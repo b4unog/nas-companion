@@ -1,0 +1,33 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+build/
+dist/
+.venv/
+venv/
+*.spec.bak
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & generated reports
+.DS_Store
+Thumbs.db
+*.pdf
+
+# Sensitive user data, secrets & runtime DBs
+config.json
+config.json.bak
+.secret.key
+known_hosts
+metrics.db
+metrics.db-wal
+metrics.db-shm
+.env
+*.key
+*.jks
+*.bak
+logs/
+*.log
+*.zip
+Link para dist

@@ -1,0 +1,111 @@
+name: Test, Build & Release NAS Monitor
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: Unit & Offscreen UI Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install Linux Qt system libs
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libdbus-1-3 fontconfig
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Run full test suite (offscreen)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m unittest discover -s tests -v
+
+  build:
+    name: Build Standalone & Installer (${{ matrix.os }})
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact_name: NASMonitor-linux-x86_64
+          - os: windows-latest
+            artifact_name: NASMonitor-windows-x86_64
+          - os: macos-latest
+            artifact_name: NASMonitor-macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install Linux Qt system libs
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libdbus-1-3 fontconfig dpkg-dev
+      - name: Install dependencies & PyInstaller
+        run: pip install -r requirements.txt pyinstaller
+      - name: Build with PyInstaller
+        run: pyinstaller --clean --noconfirm NASMonitor.spec
+      - name: Package Linux portable zip + .deb installer
+        if: runner.os == 'Linux'
+        run: |
+          chmod +x dist/NASMonitor scripts/build_deb.sh
+          mkdir -p release_assets
+          zip -j release_assets/NASMonitor-linux-x86_64.zip dist/NASMonitor
+          ./scripts/build_deb.sh
+          cp dist/*.deb release_assets/
+      - name: Package Windows executable
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release_assets | Out-Null
+          Copy-Item dist\NASMonitor.exe release_assets\NASMonitor-windows-x86_64.exe
+      - name: Package macOS app bundle
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p release_assets
+          ditto -c -k --sequesterRsrc --keepParent dist/NASMonitor.app release_assets/NASMonitor-macos.app.zip
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: release_assets/*
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: all_assets
+          merge-multiple: true
+      - name: Create / Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: all_assets/*
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') || contains(github.ref_name, 'rc') }}

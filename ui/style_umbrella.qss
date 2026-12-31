@@ -1,0 +1,639 @@
+/* NAS Monitor v2.1 — Umbrela Theme (inspired by umbrelOS 1.x) */
+
+QWidget {
+    background-color: #0d0f1a;
+    color: #f4f5ff;
+    font-family: "Inter", "SF Pro Text", "Segoe UI", "Ubuntu", "Noto Sans", sans-serif;
+    font-size: 13px;
+}
+
+QMainWindow,
+QScrollArea#DashboardScroll,
+QStackedWidget#MainPages {
+    background-color: #0b0d18;
+}
+
+/* Signature umbrelOS subtle cosmic wallpaper gradient */
+QWidget#DashboardContainer {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 #0a0c17,
+        stop: 0.45 #12152b,
+        stop: 1 #0c1222
+    );
+}
+
+QWidget#TransparentBox,
+QGroupBox QLabel {
+    background-color: transparent;
+}
+
+/* ==================== Top Toolbar (umbrelOS Floating Glass Bar) ==================== */
+QToolBar {
+    background-color: #111424;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 7px 12px;
+    spacing: 6px;
+}
+
+QToolBar QLabel#TitleLabel {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+    padding-left: 2px;
+    background: transparent;
+}
+
+QToolBar QLabel#IpLabel {
+    color: #9da3c4;
+    font-size: 12px;
+    font-weight: 500;
+    background: transparent;
+}
+
+QLabel#StatusOnline {
+    color: #3ef09b;
+    font-weight: 700;
+    font-size: 12px;
+    background-color: rgba(62, 240, 155, 0.14);
+    border: 1px solid rgba(62, 240, 155, 0.36);
+    border-radius: 11px;
+    padding: 2px 11px;
+}
+
+QLabel#StatusOffline {
+    color: #ff647c;
+    font-weight: 700;
+    font-size: 12px;
+    background-color: rgba(255, 100, 124, 0.15);
+    border: 1px solid rgba(255, 100, 124, 0.38);
+    border-radius: 11px;
+    padding: 2px 11px;
+}
+
+/* ==================== umbrelOS Frosted Dock / Sidebar ==================== */
+QFrame#NavSidebar {
+    background-color: #101322;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+QLabel#SidebarSectionLabel {
+    color: #7980a8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    padding: 8px 12px 3px 12px;
+    background: transparent;
+}
+
+QLabel#SidebarFooter {
+    color: #848bb2;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 12px;
+    background: transparent;
+}
+
+QPushButton#NavItem {
+    background-color: transparent;
+    color: #c2c7e3;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 10px 13px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+QPushButton#NavItem:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+
+/* Signature umbrelOS #5351F3 Indigo Active Pill */
+QPushButton#NavItem[active="true"] {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 #5351f3,
+        stop: 1 #6b69ff
+    );
+    color: #ffffff;
+    border: 1px solid rgba(154, 152, 255, 0.45);
+    font-weight: 600;
+}
+
+QLabel#PageHeaderTitle {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+    background: transparent;
+}
+
+QLabel#PageHeaderSubtitle {
+    font-size: 12px;
+    color: #9ba1c2;
+    background: transparent;
+}
+
+/* ==================== Badges & Typography ==================== */
+QLabel#BadgeOnline {
+    font-weight: 700;
+    color: #3ef09b;
+    background-color: rgba(62, 240, 155, 0.14);
+    border: 1px solid rgba(62, 240, 155, 0.38);
+    border-radius: 11px;
+    padding: 3px 11px;
+    font-size: 12px;
+}
+
+QLabel#BadgeOffline {
+    font-weight: 700;
+    color: #ff647c;
+    background-color: rgba(255, 100, 124, 0.15);
+    border: 1px solid rgba(255, 100, 124, 0.40);
+    border-radius: 11px;
+    padding: 3px 11px;
+    font-size: 12px;
+}
+
+QLabel#HeroTitle {
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+    background: transparent;
+}
+
+QLabel#HeroSubtitle {
+    font-size: 12px;
+    color: #9da3c4;
+    background: transparent;
+}
+
+QLabel#CardRowLabel {
+    color: #9ba1c2;
+    font-size: 12px;
+    font-weight: 500;
+    background: transparent;
+}
+
+QLabel#CardValueLabel {
+    font-weight: 600;
+    color: #f4f5ff;
+    font-size: 12px;
+    background: transparent;
+}
+
+QLabel#CardHintLabel {
+    color: #7d84aa;
+    font-size: 11px;
+    font-style: italic;
+    background: transparent;
+}
+
+QLabel#AlertBanner {
+    background-color: rgba(255, 100, 124, 0.14);
+    color: #ffa6b4;
+    font-weight: 600;
+    border: 1px solid rgba(255, 100, 124, 0.45);
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+/* ==================== umbrelOS Glass Squircle Cards ==================== */
+QFrame#MacCard {
+    background-color: rgba(24, 27, 46, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+}
+
+QFrame#ControlPanelCard {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 rgba(30, 33, 62, 0.95),
+        stop: 1 rgba(22, 25, 44, 0.95)
+    );
+    border: 1px solid rgba(107, 105, 255, 0.34);
+    border-radius: 16px;
+}
+
+QLabel#MacCardTitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: #eceeff;
+    letter-spacing: -0.1px;
+    background: transparent;
+}
+
+QFrame#CardSeparator {
+    background-color: rgba(255, 255, 255, 0.08);
+    max-height: 1px;
+    min-height: 1px;
+}
+
+QGroupBox {
+    background-color: #171a2d;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+    margin-top: 13px;
+    padding: 15px 12px 12px 12px;
+    font-weight: 600;
+    font-size: 12px;
+    color: #a6a5ff;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 14px;
+    padding: 2px 10px;
+    background-color: #212542;
+    border: 1px solid rgba(123, 121, 255, 0.32);
+    border-radius: 8px;
+    color: #b5b4ff;
+}
+
+/* ==================== Buttons (umbrelOS Pill & Glass Aesthetic) ==================== */
+QPushButton {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #f4f5ff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: #7b79ff;
+}
+
+QPushButton:pressed {
+    background-color: rgba(83, 81, 243, 0.25);
+}
+
+QPushButton:disabled {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #5c6282;
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+QPushButton#WolButton {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 #169c63,
+        stop: 1 #10b981
+    );
+    color: #ffffff;
+    border: 1px solid rgba(62, 240, 155, 0.55);
+    border-radius: 10px;
+    font-weight: 700;
+    padding: 7px 16px;
+}
+
+QPushButton#WolButton:hover {
+    background-color: #1ec680;
+}
+
+QPushButton#ActionButton {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 rgba(83, 81, 243, 0.34),
+        stop: 1 rgba(107, 105, 255, 0.28)
+    );
+    color: #e4e3ff;
+    border: 1px solid rgba(123, 121, 255, 0.65);
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 7px 14px;
+}
+
+QPushButton#ActionButton:hover {
+    background-color: rgba(83, 81, 243, 0.52);
+    border-color: #9e9dff;
+    color: #ffffff;
+}
+
+QPushButton#ActionButton:disabled {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #5c6282;
+    border-color: rgba(255, 255, 255, 0.07);
+}
+
+/* umbrelOS Home App-Store Tiles */
+QPushButton#ServiceLinkButton {
+    background-color: rgba(255, 255, 255, 0.045);
+    color: #f4f5ff;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 600;
+}
+
+QPushButton#ServiceLinkButton:hover {
+    background-color: rgba(83, 81, 243, 0.16);
+    border-color: rgba(123, 121, 255, 0.65);
+}
+
+QPushButton#DangerButton {
+    background-color: rgba(255, 77, 109, 0.18);
+    color: #ffb0be;
+    border: 1px solid rgba(255, 77, 109, 0.50);
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 7px 14px;
+}
+
+QPushButton#DangerButton:hover {
+    background-color: rgba(255, 77, 109, 0.30);
+    border-color: #ff647c;
+    color: #ffffff;
+}
+
+QPushButton#DangerButton:disabled {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #6a5662;
+    border-color: rgba(255, 255, 255, 0.07);
+}
+
+QPushButton#SmallActionBtn {
+    padding: 4px 12px;
+    font-size: 12px;
+    border-radius: 8px;
+    min-height: 24px;
+}
+
+QPushButton#AlertsButtonActive {
+    background-color: rgba(245, 166, 35, 0.20);
+    color: #ffd380;
+    border: 1px solid rgba(245, 166, 35, 0.65);
+    font-weight: 700;
+}
+
+QPushButton#AlertsButtonActive:hover {
+    background-color: rgba(245, 166, 35, 0.30);
+}
+
+/* ==================== Progress Bars (umbrelOS Indigo Capsule) ==================== */
+QProgressBar {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 8px;
+    text-align: center;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 11px;
+    min-height: 18px;
+    max-height: 18px;
+}
+
+QProgressBar::chunk {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 #5351f3,
+        stop: 1 #6f94ff
+    );
+    border-radius: 7px;
+}
+
+QProgressBar[severity="warning"]::chunk {
+    background-color: #f5a623;
+}
+
+QProgressBar[severity="danger"]::chunk {
+    background-color: #ff4d6d;
+}
+
+/* ==================== Tables ==================== */
+QTableWidget {
+    background-color: rgba(16, 19, 34, 0.85);
+    alternate-background-color: rgba(255, 255, 255, 0.025);
+    gridline-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    color: #f4f5ff;
+    font-size: 12px;
+    selection-background-color: rgba(83, 81, 243, 0.32);
+}
+
+QTableWidget::item {
+    padding: 5px 6px;
+}
+
+QHeaderView::section {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #9fa5c6;
+    padding: 8px 6px;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    font-weight: 600;
+    font-size: 11px;
+}
+
+/* ==================== Settings Sidebar ==================== */
+QListWidget#SettingsNav {
+    background-color: #111424;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 6px;
+    outline: 0;
+}
+
+QListWidget#SettingsNav::item {
+    color: #c2c7e3;
+    border-radius: 10px;
+    padding: 10px 11px;
+    margin: 2px 0;
+    font-weight: 500;
+}
+
+QListWidget#SettingsNav::item:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+
+QListWidget#SettingsNav::item:selected {
+    background-color: #5351f3;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ==================== Inputs, Tabs, Scrollbars, StatusBar ==================== */
+QDialog {
+    background-color: #0d0f1c;
+}
+
+QLineEdit, QSpinBox, QDoubleSpinBox, QTimeEdit, QComboBox, QPlainTextEdit {
+    background-color: #111424;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 9px;
+    padding: 5px 9px;
+    color: #f4f5ff;
+}
+
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QTimeEdit:focus, QComboBox:focus, QPlainTextEdit:focus {
+    border-color: #6b69ff;
+}
+
+QCheckBox {
+    spacing: 7px;
+    background: transparent;
+}
+
+QCheckBox::indicator {
+    width: 15px;
+    height: 15px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background-color: #111424;
+}
+
+QCheckBox::indicator:hover {
+    border-color: #7b79ff;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #5351f3;
+    border-color: #7b79ff;
+}
+
+QTabWidget::pane {
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+    background-color: #151829;
+}
+
+QTabBar::tab {
+    background: #121526;
+    padding: 8px 16px;
+    color: #9ba1c2;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    margin-right: 4px;
+}
+
+QTabBar::tab:selected {
+    background: #202440;
+    color: #ffffff;
+    border-bottom: 2px solid #6b69ff;
+    font-weight: 600;
+}
+
+QStatusBar {
+    background-color: #0e101d;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #969cc0;
+    font-size: 12px;
+}
+
+QStatusBar QLabel {
+    background: transparent;
+    color: #969cc0;
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical {
+    background: rgba(123, 121, 255, 0.30);
+    border-radius: 4px;
+    min-height: 28px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: rgba(123, 121, 255, 0.55);
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 8px;
+    margin: 2px;
+}
+
+QScrollBar::handle:horizontal {
+    background: rgba(123, 121, 255, 0.30);
+    border-radius: 4px;
+    min-width: 28px;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal,
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    background: none;
+    width: 0px;
+}
+
+QMenu {
+    background-color: #171a2d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 5px;
+}
+
+QMenu::item {
+    padding: 7px 18px;
+    border-radius: 7px;
+}
+
+QMenu::item:selected {
+    background-color: #5351f3;
+    color: #ffffff;
+}
+
+
+/* ============================================================================
+   v4.0.0 Universal Polish: QToolTip, QComboBox popup, QListWidget, InfoBanner
+   ============================================================================ */
+QToolTip {
+    background-color: #15192a;
+    color: #eef2ff;
+    border: 1px solid #353d63;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+QComboBox QAbstractItemView, QListWidget {
+    background-color: #141827;
+    color: #eef2ff;
+    border: 1px solid #2b3252;
+    selection-background-color: #6366f1;
+    selection-color: #ffffff;
+    outline: 0;
+}
+QLabel#InfoBanner, QFrame#InfoBanner {
+    background-color: #192242;
+    color: #dbeafe;
+    border: 1px solid #6366f1;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+QFrame#ConnectionErrorBanner {
+    background-color: #2a1426;
+    border: 1px solid #ff4d6d;
+    border-radius: 12px;
+    margin: 10px 18px 0px 18px;
+}
+QFrame#ConnectionErrorBanner QLabel {
+    color: #ffe0e8;
+    background: transparent;
+}
+QPushButton#PowerMenuButton {
+    border: 1px solid rgba(255, 77, 109, 0.38);
+    padding-right: 14px;
+}
+QPushButton#PowerMenuButton:hover {
+    background-color: rgba(255, 77, 109, 0.16);
+    border-color: #ff4d6d;
+}
