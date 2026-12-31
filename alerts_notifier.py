@@ -60,7 +60,7 @@ def _mask_secret(text: str, secret: str) -> str:
 
 
 def _user_agent() -> str:
-    return f"NASMonitor/{paths.APP_VERSION}"
+    return f"NASCompanion/{paths.APP_VERSION}"
 
 
 def _post_json(

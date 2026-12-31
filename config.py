@@ -144,7 +144,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "alert_disk_usage_crit_pct": 95.0,
     "alert_ram_usage_pct": 90.0,
     "check_updates_on_start": True,
-    "github_update_repo": "b4unog/nas-monitor",
+    "github_update_repo": "b4unog/nas-companion",
     "snippets": [],
 }
 

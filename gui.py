@@ -166,13 +166,13 @@ class MainWindow(QMainWindow):
 
     def _save_window_state(self) -> None:
         """Persist window geometry and state."""
-        settings = QSettings("NASMonitor", "NASMonitorGUI")
+        settings = QSettings("NASCompanion", "NASCompanionGUI")
         settings.setValue("geometry", self.saveGeometry())
         settings.setValue("windowState", self.saveState())
 
     def _restore_window_state(self) -> None:
         """Restore window geometry safely, re-fitting if the screen changed or shrank."""
-        settings = QSettings("NASMonitor", "NASMonitorGUI")
+        settings = QSettings("NASCompanion", "NASCompanionGUI")
         geometry = settings.value("geometry")
         if geometry:
             self.restoreGeometry(geometry)
@@ -1111,7 +1111,7 @@ class MainWindow(QMainWindow):
 
         self.msg_status_label.setText("Gerando relatório PDF...")
         path, _ = QFileDialog.getSaveFileName(
-            self, "Exportar relatório", "nas_monitor_report.pdf", "PDF (*.pdf)"
+            self, "Exportar relatório", "nas_companion_report.pdf", "PDF (*.pdf)"
         )
         if not path:
             self.msg_status_label.setText("Exportação cancelada.")

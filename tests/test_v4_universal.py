@@ -530,7 +530,7 @@ class TestV4Universal(unittest.TestCase):
         self.assertEqual(snap["release_notes"][0][0], paths.APP_VERSION)
         self.assertGreaterEqual(snap["dynamic_stats"]["themes"], 4)
         self.assertGreaterEqual(snap["dynamic_stats"]["pdf_sections"], 10)
-        self.assertIn("b4unog/nas-monitor", snap["repo_url"])
+        self.assertIn("b4unog/nas-companion", snap["repo_url"])
 
         # Extensible capability registry updates dynamically like pdf_report
         orig_len = len(app_info.REGISTERED_CAPABILITIES)

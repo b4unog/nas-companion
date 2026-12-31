@@ -2,22 +2,25 @@
 paths.py
 ========
 
-Centralized path and version resolution for NAS Monitor.
+Centralized path and version resolution for NAS Companion.
 
 Supports both source execution (``python main.py``) and frozen standalone
-executables built with PyInstaller (Linux ELF binary and Windows ``.exe``).
+executables built with PyInstaller (Linux ELF binary, Windows ``.exe``,
+and macOS ``.app``), with transparent migration from legacy ``NASMonitor``
+config directories.
 """
 
 from __future__ import annotations
 
 import os
+import shutil
 import sys
 from pathlib import Path
 
-APP_NAME = "NAS Monitor"
+APP_NAME = "NAS Companion"
 # Versioning convention: while in testing, bump only the `-beta.N` suffix
-# (e.g. 4.1.0-beta.1 -> 4.1.0-beta.2) and drop `-beta.N` only for stable releases.
-APP_VERSION = "4.1.0-beta.5"
+# (e.g. 4.1.0-beta.5 -> 4.1.0-beta.6) and drop `-beta.N` only for stable releases.
+APP_VERSION = "4.1.0-beta.6"
 
 
 def is_frozen() -> bool:
@@ -32,21 +35,38 @@ def get_resource_dir() -> Path:
     return Path(__file__).resolve().parent
 
 
+def _migrate_legacy_data_dir(legacy_dir: Path, new_dir: Path) -> None:
+    """Copy legacy ``NASMonitor`` user data into ``NASCompanion`` on first run (non-destructive)."""
+    if (new_dir / "config.json").exists() or not legacy_dir.exists():
+        return
+    if not ((legacy_dir / "config.json").exists() or (legacy_dir / "metrics.db").exists()):
+        return
+    try:
+        new_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(legacy_dir, new_dir, dirs_exist_ok=True)
+    except OSError:
+        pass
+
+
 def get_data_dir() -> Path:
     """Return the writable directory for config.json, .secret.key, and logs/.
 
     Resolution priority:
-    1. Explicit ``NASMONITOR_DATA_DIR`` environment variable (if set).
+    1. Explicit ``NASCOMPANION_DATA_DIR`` (or legacy ``NASMONITOR_DATA_DIR``) env var.
     2. From source: project root directory (preserves existing local workflows).
     3. From frozen executable:
        - Portable mode if ``config.json`` or ``.portable`` exists next to the
          executable AND the directory is writable.
-       - Otherwise OS-native user config directory:
-         * Windows: ``%APPDATA%\\NASMonitor``
-         * macOS: ``~/Library/Application Support/NASMonitor``
-         * Linux/BSD: ``$XDG_CONFIG_HOME/NASMonitor`` or ``~/.config/NASMonitor``
+       - Otherwise OS-native user config directory (auto-migrating from legacy
+         ``NASMonitor`` when present):
+         * Windows: ``%APPDATA%\\NASCompanion``
+         * macOS: ``~/Library/Application Support/NASCompanion``
+         * Linux/BSD: ``$XDG_CONFIG_HOME/NASCompanion`` or ``~/.config/NASCompanion``
     """
-    env_dir = os.environ.get("NASMONITOR_DATA_DIR", "").strip()
+    env_dir = (
+        os.environ.get("NASCOMPANION_DATA_DIR", "").strip()
+        or os.environ.get("NASMONITOR_DATA_DIR", "").strip()
+    )
     if env_dir:
         data_dir = Path(env_dir).expanduser()
         data_dir.mkdir(parents=True, exist_ok=True)
@@ -61,14 +81,15 @@ def get_data_dir() -> Path:
 
     if sys.platform.startswith("win"):
         base = Path(os.environ.get("APPDATA", str(Path.home())))
-        data_dir = base / "NASMonitor"
     elif sys.platform == "darwin":
-        data_dir = Path.home() / "Library" / "Application Support" / "NASMonitor"
+        base = Path.home() / "Library" / "Application Support"
     else:
         xdg = os.environ.get("XDG_CONFIG_HOME")
         base = Path(xdg) if xdg else (Path.home() / ".config")
-        data_dir = base / "NASMonitor"
 
+    data_dir = base / "NASCompanion"
+    legacy_dir = base / "NASMonitor"
+    _migrate_legacy_data_dir(legacy_dir, data_dir)
     data_dir.mkdir(parents=True, exist_ok=True)
     return data_dir
 

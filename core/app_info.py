@@ -24,7 +24,7 @@ import paths
 import resources
 
 APP_LICENSE = "MIT License"
-APP_DEFAULT_REPO = "b4unog/nas-monitor"
+APP_DEFAULT_REPO = "b4unog/nas-companion"
 
 APP_TAGLINES: Dict[str, str] = {
     "pt_BR": "Companheiro Desktop sem Agente (SSH) para Saúde Profunda e Controle da sua NAS",
@@ -119,6 +119,13 @@ def register_capability(key: str, icon: str, title: str, description: str) -> No
 
 # Keep newest version at the top whenever APP_VERSION is updated.
 RELEASE_NOTES: List[Tuple[str, List[str]]] = [
+    (
+        "4.1.0-beta.6",
+        [
+            "Nova identidade oficial: NAS Companion (Companheiro Desktop sem Agente para NAS) com migração automática e segura dos dados antigos.",
+            "Pacotes e binários atualizados para nas-companion / NASCompanion no Linux, Windows e macOS.",
+        ],
+    ),
     (
         "4.1.0-beta.5",
         [

@@ -16,10 +16,10 @@ if [ -z "$PYINSTALLER" ]; then
     fi
 fi
 
-echo "==> Gerando executável Linux (dist/NASMonitor)..."
-"$PYINSTALLER" --clean --noconfirm "$PROJECT_DIR/NASMonitor.spec"
+echo "==> Gerando executável Linux (dist/NASCompanion)..."
+"$PYINSTALLER" --clean --noconfirm "$PROJECT_DIR/NASCompanion.spec"
 
-chmod +x "$PROJECT_DIR/dist/NASMonitor"
-echo "==> Concluído! Executável gerado em: $PROJECT_DIR/dist/NASMonitor"
-echo "    Para executar: $PROJECT_DIR/dist/NASMonitor"
+chmod +x "$PROJECT_DIR/dist/NASCompanion"
+echo "==> Concluído! Executável gerado em: $PROJECT_DIR/dist/NASCompanion"
+echo "    Para executar: $PROJECT_DIR/dist/NASCompanion"
 echo "    Para criar atalho no menu/desktop: bash $PROJECT_DIR/scripts/install_desktop_linux.sh"

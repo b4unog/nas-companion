@@ -2,7 +2,7 @@
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BIN_PATH="$PROJECT_DIR/dist/NASMonitor"
+BIN_PATH="$PROJECT_DIR/dist/NASCompanion"
 ICON_PATH="$PROJECT_DIR/assets/icons/app_icon.svg"
 
 if [ ! -x "$BIN_PATH" ]; then
@@ -14,12 +14,12 @@ fi
 APP_DIR="$HOME/.local/share/applications"
 mkdir -p "$APP_DIR"
 
-DESKTOP_FILE="$APP_DIR/nas-monitor.desktop"
+DESKTOP_FILE="$APP_DIR/nas-companion.desktop"
 cat > "$DESKTOP_FILE" <<EOF
 [Desktop Entry]
 Type=Application
-Name=NAS Monitor
-Comment=Painel universal de monitoramento, diagnóstico SMART e Wake-on-LAN para servidores NAS via SSH
+Name=NAS Companion
+Comment=Companheiro desktop sem agente (SSH) para saúde profunda e controle da sua NAS
 Exec="$BIN_PATH"
 Icon=$ICON_PATH
 Terminal=false
@@ -45,7 +45,7 @@ if [ -z "$DESKTOP_DIR" ] || [ ! -d "$DESKTOP_DIR" ]; then
 fi
 
 if [ -n "$DESKTOP_DIR" ] && [ -d "$DESKTOP_DIR" ]; then
-    cp "$DESKTOP_FILE" "$DESKTOP_DIR/NASMonitor.desktop"
-    chmod +x "$DESKTOP_DIR/NASMonitor.desktop"
-    echo "==> Atalho criado também na Área de Trabalho: $DESKTOP_DIR/NASMonitor.desktop"
+    cp "$DESKTOP_FILE" "$DESKTOP_DIR/NASCompanion.desktop"
+    chmod +x "$DESKTOP_DIR/NASCompanion.desktop"
+    echo "==> Atalho criado também na Área de Trabalho: $DESKTOP_DIR/NASCompanion.desktop"
 fi

@@ -31,7 +31,7 @@ def _single_instance_key() -> str:
         user = re.sub(r"[^a-zA-Z0-9_-]", "_", getpass.getuser())
     except Exception:
         user = "default"
-    return f"NASMonitor_SingleInstance_IPC_{user}"
+    return f"NASCompanion_SingleInstance_IPC_{user}"
 
 
 def _configure_logging() -> None:
@@ -107,7 +107,7 @@ def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName(paths.APP_NAME)
     app.setApplicationVersion(paths.APP_VERSION)
-    app.setOrganizationName("NASMonitor")
+    app.setOrganizationName("NASCompanion")
 
     # Single-instance guard (scoped per OS user)
     ipc_key = _single_instance_key()

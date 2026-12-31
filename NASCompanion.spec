@@ -1,9 +1,9 @@
 # -*- mode: python ; coding: utf-8 -*-
 """
-PyInstaller specification for NAS Monitor (cross-platform: Linux ELF, Windows .exe, macOS .app).
+PyInstaller specification for NAS Companion (cross-platform: Linux ELF, Windows .exe, macOS .app).
 
 Build on Linux / Windows / macOS:
-    pyinstaller --clean --noconfirm NASMonitor.spec
+    pyinstaller --clean --noconfirm NASCompanion.spec
 """
 
 import re
@@ -88,7 +88,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name="NASMonitor",
+    name="NASCompanion",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -106,8 +106,8 @@ exe = EXE(
 if sys.platform == "darwin":
     app = BUNDLE(
         exe,
-        name="NASMonitor.app",
-        bundle_identifier="com.nasmonitor.app",
+        name="NASCompanion.app",
+        bundle_identifier="com.nascompanion.app",
         info_plist={
             "CFBundleShortVersionString": APP_VERSION,
             "NSHighResolutionCapable": True,

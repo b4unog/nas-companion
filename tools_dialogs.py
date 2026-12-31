@@ -886,7 +886,7 @@ class AboutDialog(QDialog):
         lay.addLayout(form)
 
         priv_note = QLabel(
-            "🔒 Privacidade: o NAS Monitor conecta-se diretamente à sua NAS via SSH local/VPN, "
+            "🔒 Privacidade: o NAS Companion conecta-se diretamente à sua NAS via SSH local/VPN, "
             "criptografa senhas/tokens localmente com Fernet (permissão 0600) e não envia nenhuma telemetria."
         )
         priv_note.setObjectName("InfoBanner")
@@ -951,7 +951,7 @@ def check_github_latest_release(repo: str = "", timeout: float = 4.0) -> Optiona
     """Query GitHub latest release (falling back to latest pre-release) for ``owner/name``."""
     if not repo or "/" not in repo:
         return None
-    headers = {"User-Agent": f"NASMonitor/{paths.APP_VERSION}"}
+    headers = {"User-Agent": f"NASCompanion/{paths.APP_VERSION}"}
     endpoints = (
         f"https://api.github.com/repos/{repo}/releases/latest",
         f"https://api.github.com/repos/{repo}/releases?per_page=1",

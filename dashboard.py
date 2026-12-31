@@ -1816,7 +1816,7 @@ class Dashboard(QWidget):
         self.about_btn.setIcon(
             resources.theme_icon(resources.ICON_INFO, self._theme, resources.icon_color_for_theme(self._theme))
         )
-        self.about_btn.setToolTip("Sobre o NAS Monitor — recursos, novidades, licença e atualizações")
+        self.about_btn.setToolTip("Sobre o NAS Companion — recursos, novidades, licença e atualizações")
         self.about_btn.clicked.connect(self.about_requested.emit)
         layout.addWidget(self.about_btn)
 

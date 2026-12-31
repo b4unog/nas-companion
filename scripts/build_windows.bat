@@ -9,12 +9,12 @@ if exist ".venv\Scripts\pyinstaller.exe" (
     set "PYI=pyinstaller"
 )
 
-echo ==> Gerando executavel Windows (dist\NASMonitor.exe)...
-%PYI% --clean --noconfirm NASMonitor.spec
+echo ==> Gerando executavel Windows (dist\NASCompanion.exe)...
+%PYI% --clean --noconfirm NASCompanion.spec
 if errorlevel 1 (
-    echo Erro ao compilar NASMonitor.exe. Verifique se o PyInstaller esta instalado: pip install pyinstaller
+    echo Erro ao compilar NASCompanion.exe. Verifique se o PyInstaller esta instalado: pip install pyinstaller
     exit /b 1
 )
 
-echo ==> Concluido! Executavel gerado em: dist\NASMonitor.exe
+echo ==> Concluido! Executavel gerado em: dist\NASCompanion.exe
 endlocal

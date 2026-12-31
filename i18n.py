@@ -83,7 +83,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
     "tray.show": {"pt_BR": "Mostrar Painel", "en": "Show Dashboard", "es": "Mostrar Panel"},
     "tray.wol": {"pt_BR": "Ligar NAS (Wake-on-LAN)", "en": "Wake NAS (Wake-on-LAN)", "es": "Encender NAS (WoL)"},
     "tray.open_web": {"pt_BR": "Abrir Painel Web", "en": "Open Web Panel", "es": "Abrir Panel Web"},
-    "tray.about": {"pt_BR": "Sobre o NAS Monitor", "en": "About NAS Monitor", "es": "Acerca de NAS Monitor"},
+    "tray.about": {"pt_BR": "Sobre o NAS Companion", "en": "About NAS Companion", "es": "Acerca de NAS Companion"},
     "tray.quit": {"pt_BR": "Sair", "en": "Quit", "es": "Salir"},
     "status.online": {"pt_BR": "Online", "en": "Online", "es": "En línea"},
     "status.offline": {"pt_BR": "Offline", "en": "Offline", "es": "Desconectado"},

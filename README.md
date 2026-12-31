@@ -1,4 +1,4 @@
-# **NAS Monitor `v4.1.0-beta.5`**
+# **NAS Companion `v4.1.0-beta.6`**
 
 > **O companheiro desktop sem agente (via SSH) que complementa o sistema da sua NAS** — indo mais fundo em saúde preventiva de discos (SMART e falhas silenciosas), energia e Wake-on-LAN, pastas SMB, Docker, serviços, histórico local em SQLite, relatórios PDF e alertas em tempo real.
 
@@ -10,7 +10,7 @@ Compatível com **OpenMediaVault, TrueNAS SCALE, Proxmox VE, Synology DSM, Unrai
 
 Painéis web de sistemas NAS são ótimos para administração, mas exigem abrir várias abas no navegador e frequentemente **não alertam falhas silenciosas de disco** (como `Device Fault`, explosão de `ATA Error Count` ou erros de I/O no `dmesg` enquanto o SMART geral ainda diz `PASSED`).
 
-O **NAS Monitor** funciona como uma **Central Desktop Complementar (*Desktop Companion*)**: reúne múltiplas NAS em um único aplicativo nativo (Linux, Windows e macOS) com diagnóstico profundo de armazenamento, acesso rápido ao dia a dia e prevenção de falhas.
+O **NAS Companion** funciona como uma **Central Desktop Complementar (*Desktop Companion*)**: reúne múltiplas NAS em um único aplicativo nativo (Linux, Windows e macOS) com diagnóstico profundo de armazenamento, acesso rápido ao dia a dia e prevenção de falhas.
 
 ---
 
@@ -41,17 +41,17 @@ O **NAS Monitor** funciona como uma **Central Desktop Complementar (*Desktop Com
 
 ## **📦 Instalação**
 
-Baixe a versão pronta para o seu sistema operacional na aba [**Releases**](https://github.com/b4unog/nas-monitor/releases):
+Baixe a versão pronta para o seu sistema operacional na aba [**Releases**](https://github.com/b4unog/nas-companion/releases):
 
 - **Linux (Debian / Ubuntu / Mint / Pop!_OS):**
   ```bash
-  sudo apt install ./nas-monitor_4.1.0-beta.5_amd64.deb
+  sudo apt install ./nas-companion_4.1.0-beta.6_amd64.deb
   ```
-  Ou use o binário portátil `NASMonitor-linux-x86_64.zip` (`chmod +x NASMonitor && ./NASMonitor`).
-- **Windows (10 / 11):** execute diretamente `NASMonitor-windows-x86_64.exe`.
-- **macOS:** descompacte `NASMonitor-macos.app.zip` e arraste `NASMonitor.app` para *Aplicativos*.
+  Ou use o binário portátil `NASCompanion-linux-x86_64.zip` (`chmod +x NASCompanion && ./NASCompanion`).
+- **Windows (10 / 11):** execute diretamente `NASCompanion-windows-x86_64.exe`.
+- **macOS:** descompacte `NASCompanion-macos.app.zip` e arraste `NASCompanion.app` para *Aplicativos*.
 
-> Configurações (`config.json`), chave de criptografia local (`.secret.key`), `known_hosts`, histórico (`metrics.db`) e `logs/` são gravados localmente em `~/.config/NASMonitor` (Linux), `~/Library/Application Support/NASMonitor` (macOS) ou `%APPDATA%\NASMonitor` (Windows).
+> Configurações (`config.json`), chave de criptografia local (`.secret.key`), `known_hosts`, histórico (`metrics.db`) e `logs/` são gravados localmente em `~/.config/NASCompanion` (Linux), `~/Library/Application Support/NASCompanion` (macOS) ou `%APPDATA%\NASCompanion` (Windows), com migração automática da pasta antiga `NASMonitor` quando existente.
 
 ---
 
@@ -74,10 +74,10 @@ Compilar localmente:
 
 ```bash
 pip install -r requirements.txt pyinstaller
-bash scripts/build_linux.sh      # Linux binário -> dist/NASMonitor
-bash scripts/build_deb.sh        # Linux pacote  -> dist/nas-monitor_*.deb
+bash scripts/build_linux.sh      # Linux binário -> dist/NASCompanion
+bash scripts/build_deb.sh        # Linux pacote  -> dist/nas-companion_*.deb
 # ou no Windows:
-scripts\build_windows.bat        # Windows       -> dist\NASMonitor.exe
+scripts\build_windows.bat        # Windows       -> dist\NASCompanion.exe
 ```
 
 ---
